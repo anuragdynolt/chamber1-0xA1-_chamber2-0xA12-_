@@ -1,0 +1,322 @@
+body {
+  background: #141a1f;              /* slightly lighter than pitch black */
+  color: #EAEAEA;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.header {
+  position: relative;
+  padding: 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #1c3a4a;
+  border-bottom: 2px solid #2a5a70;
+  color: white;
+}
+
+/* Dynolt logo — left side of header */
+/* .header-logo {
+  display: block;
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  height: 36px;
+  width: auto;
+} */
+.header-logo {
+  display: block;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 36px;
+  width: auto;
+}
+
+.mobile-only { display: none; }
+
+@media (max-width: 1024px) {
+  .desktop-only { display: none; }
+  .mobile-only  { display: block; }
+}
+
+/* Title stays centered */
+.header h1 {
+  margin: 0;
+}
+
+/* Timestamp pinned to the right */
+/* Right-side info container behavior */
+#canStatus {
+  position: absolute;
+  right: 20px;
+  top: 35%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 13px;      /* smaller text */
+  font-weight: 400;     /* normal weight (not bold) */
+  opacity: 0.9;
+}
+
+
+#lastUpdate {
+  position: absolute;
+  right: 20px;
+  top: 65%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  color: #EAEAEA;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+
+/* Tiles */
+.tile {
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  background: #1c2128;              /* neutral dark card */
+  border: 1px solid #2d333b;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  transition:
+  border-color 0.2s ease,
+  box-shadow 0.2s ease,
+  transform 0.2s ease;
+
+}
+
+.tile .title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* States */
+.tile.running {
+  background: #1e4d2b;
+  border-color: #4caf50;
+}
+
+.tile.idle {
+  background: #1a2236;
+  border-color: #2a4070;
+}
+
+
+.tile.offline {
+  background: #161b20;              /* muted, fades into background */
+  border-color: #272d34;
+  color: #6e7681;
+}
+
+/* Hover (subtle, professional) */
+.tile:hover {
+  border-color: #3fb950;            /* green accent on hover */
+  transform: translateY(-2px);
+}
+
+.footer {
+  position: fixed;
+  bottom: 8px;
+  right: 12px;
+  font-size: 12px;
+  color: #9e9e9e;
+  opacity: 0.8;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Status colors */
+.can-running .dot {
+  background: #4caf50;
+}
+
+.can-connected .dot {
+  background: #ffb300;
+}
+
+.can-disconnected .dot {
+  background: #f44336;
+}
+
+.variant-banner {
+  background: #1a2128;
+  color: #EAEAEA;
+
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+
+  border-left: 5px solid #3fb950;
+  border-bottom: 1px solid #2d333b;
+  letter-spacing: 0.4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.variant-banner .power {
+  color: #4FC3F7;
+  font-weight: 700;
+}
+
+/* Live charger counts — right side of variant banner */
+.charger-stats {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.charger-stats #runningCount {
+  color: #4caf50;
+}
+
+.charger-stats #connectedCount {
+  color: #4FC3F7;
+}
+
+/* Per-slot last update — bottom of tile, subtle */
+.tile .lu {
+  font-size: 10px;
+  color: #4a5568;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.3px;
+  min-height: 14px;
+}
+
+.tile.running .lu {
+  color: #4a7a55;
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+.tile.idle .lu {
+  color: #3a4a6a;
+}
+
+/* ── Layout: content only (no sidebar) ──────────────────────── */
+.layout {
+  display: block;
+}
+
+.content {
+  width: 100%;
+}
+
+/* ── Chamber switcher buttons in header ─────────────────────── */
+.header-chamber-btns {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  left: 20px;         /* aligns with the logo */
+  top: 70px;          /* sits just below the header */
+  transform: none;
+  z-index: 10;
+}
+
+.chamber-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.08);
+  color: #EAEAEA;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.chamber-btn:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: #3fb950;
+}
+
+.chamber-btn.active {
+  background: #1e4d2b;
+  border-color: #4caf50;
+  color: #fff;
+}
+
+/* Small CAN status dot inside the button */
+.side-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.side-dot.running     { background: #4caf50; }
+.side-dot.connected   { background: #ffb300; }
+.side-dot.disconnected{ background: #f44336; }
+
+/* ── Per-chamber header bar ──────────────────────────────────── */
+.chamber-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: #1a2128;
+  border-left: 5px solid #3fb950;
+  border-bottom: 1px solid #2d333b;
+}
+
+.chamber-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #EAEAEA;
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.chamber-meta span[id$="RunningCount"] {
+  color: #4caf50;
+}
+
+.chamber-meta span[id$="ConnectedCount"] {
+  color: #4FC3F7;
+}
+
+.can-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  opacity: 0.9;
+}

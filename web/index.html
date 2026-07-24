@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Burn-In Dashboard | CAN Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- ── Top header ── -->
+  <div class="header">
+    <img src="/static/dynolt-logo.svg" alt="Dynolt" class="header-logo desktop-only">
+    <img src="/static/favicon.svg"     alt="Dynolt" class="header-logo mobile-only">
+    <h1>BURN-iN Chamber</h1>
+
+    <!-- Chamber switcher buttons in header, next to title -->
+    <div class="header-chamber-btns">
+      <button class="chamber-btn active" id="btn1" onclick="showChamber(1)">
+        Chamber 1 <span id="sideDot1" class="side-dot"></span>
+      </button>
+      <button class="chamber-btn" id="btn2" onclick="showChamber(2)">
+        Chamber 2 <span id="sideDot2" class="side-dot"></span>
+      </button>
+    </div>
+
+    <div id="lastUpdate">Last Runtime: --</div>
+  </div>
+
+  <!-- ── Main layout: content only (no sidebar) ── -->
+  <div class="layout">
+    <div class="content">
+
+      <!-- Chamber 1 panel -->
+      <div id="panel1" class="chamber-panel">
+        <div class="chamber-header">
+          <div class="chamber-meta">
+            <span id="c1VariantInfo">Variant: --</span>
+            &nbsp;·&nbsp;
+            <span id="c1RunningCount">▶ -- Running</span>
+            &nbsp;·&nbsp;
+            <span id="c1ConnectedCount">◉ -- Connected</span>
+          </div>
+          <div id="canStatus1" class="can-indicator">
+            <span class="dot"></span>
+            <span id="canText1">CAN: --</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <script>
+            for (let i = 1; i <= 48; i++) {
+              document.write(`
+                <div class="tile" id="c1ch${i}">
+                  <div class="title">Slot ${i}</div>
+                  <div class="sn">SN: --</div>
+                  <div class="vb">Vbat: -- V</div>
+                  <div class="ib">Ibat: -- A</div>
+                  <div class="tmp">Temp: -- °C</div>
+                  <div class="fl">Fault: --</div>
+                  <div class="lu"></div>
+                </div>
+              `);
+            }
+          </script>
+        </div>
+      </div>
+
+      <!-- Chamber 2 panel (hidden by default) -->
+      <div id="panel2" class="chamber-panel" style="display:none">
+        <div class="chamber-header">
+          <div class="chamber-meta">
+            <span id="c2VariantInfo">Variant: --</span>
+            &nbsp;·&nbsp;
+            <span id="c2RunningCount">▶ -- Running</span>
+            &nbsp;·&nbsp;
+            <span id="c2ConnectedCount">◉ -- Connected</span>
+          </div>
+          <div id="canStatus2" class="can-indicator">
+            <span class="dot"></span>
+            <span id="canText2">CAN: --</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <script>
+            for (let i = 1; i <= 48; i++) {
+              document.write(`
+                <div class="tile" id="c2ch${i}">
+                  <div class="title">Slot ${i}</div>
+                  <div class="sn">SN: --</div>
+                  <div class="vb">Vbat: -- V</div>
+                  <div class="ib">Ibat: -- A</div>
+                  <div class="tmp">Temp: -- °C</div>
+                  <div class="fl">Fault: --</div>
+                  <div class="lu"></div>
+                </div>
+              `);
+            }
+          </script>
+        </div>
+      </div>
+
+    </div><!-- end .content -->
+  </div><!-- end .layout -->
+
+  <script src="/static/app.js"></script>
+
+</body>
+
+<footer class="footer">
+  <div class="footer-left">
+    © 2026 Dynolt. All rights reserved.
+  </div>
+  <div class="footer-right">
+    Burn-In Dash • v2.1.0 • Build: 12-June-2026
+  </div>
+</footer>
+
+</html>
